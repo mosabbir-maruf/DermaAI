@@ -185,27 +185,50 @@ pnpm format
 
 ## Deployment
 
-DermaAI compiles to static assets in `dist/` and is live at **[dermaai-prototype.pages.dev](https://dermaai-prototype.pages.dev/)** via **Cloudflare Pages**.
+DermaAI compiles to static assets in `dist/` and can be hosted on **Cloudflare Pages** (or any static file host). Follow this runbook to deploy your own instance.
 
-### Dashboard (Git Integration)
+### 1. Pre-Deployment Setup
 
-1. Push the repository to GitHub (`https://github.com/mosabbir-maruf/DermaAI`).
-2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create**, select **Looking to deploy Pages? Get started**, and import **DermaAI**.
+1. Fork or clone the repository and verify the local build succeeds:
+
+   ```bash
+   pnpm install --frozen-lockfile
+   pnpm run build
+   ```
+
+2. _(Optional)_ Update the canonical, Open Graph, Twitter, and JSON-LD URLs in `index.html` to match your own `*.pages.dev` subdomain or custom domain.
+
+### 2. Deploy via Cloudflare Pages
+
+#### Option A: Dashboard (Git Integration)
+
+1. Push your copy of the repository to GitHub or GitLab.
+2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create**, select **Looking to deploy Pages? Get started**, and import your repository.
 3. Configure the build settings:
    - **Production branch**: `main`
    - **Framework preset**: `Vite`
    - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
    - **Environment variables**: `NODE_VERSION` = `22`
-4. Click **Save and Deploy**. Every push to `main` builds `dist/` and deploys automatically to `*.pages.dev`.
+4. Click **Save and Deploy**. Every push to `main` rebuilds `dist/` and publishes automatically.
 
-### CLI (Direct Upload)
+#### Option B: CLI (Direct Upload)
 
 ```bash
+# 1. Authenticate with your Cloudflare account
 npx wrangler login
+
+# 2. Build production assets into dist/
 pnpm run build
-npx wrangler pages deploy dist --project-name dermaai-prototype
+
+# 3. Deploy to Cloudflare Pages (replace <project-name> with your unique project name)
+npx wrangler pages deploy dist --project-name <project-name>
 ```
+
+### 3. Post-Deploy Verification
+
+- Open `https://<project-name>.pages.dev/` and verify an uploaded or sample image classifies properly.
+- Confirm `/og-image.png` and `/robots.txt` load directly over HTTPS.
 
 ---
 
