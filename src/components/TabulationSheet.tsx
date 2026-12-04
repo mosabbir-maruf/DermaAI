@@ -188,7 +188,10 @@ export default function TabulationSheet({ onResult }: Props) {
     onPick: openPicker,
     onSample: useSample,
     onRemove: remove,
-    overlayUrl: phase === "done" && result ? result.overlayUrl : null,
+    overlayUrl:
+      phase === "done" && result && result.profile.predicted !== "healthy"
+        ? result.overlayUrl
+        : null,
     showOverlay,
     onToggleOverlay: () => setShowOverlay((s) => !s),
   };
