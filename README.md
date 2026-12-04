@@ -206,7 +206,7 @@ DermaAI compiles to static assets in `dist/` and can be hosted on **Cloudflare P
 2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create**, select **Looking to deploy Pages? Get started**, and import your repository.
 3. Configure the build settings:
    - **Production branch**: `main`
-   - **Framework preset**: `Vite`
+   - **Framework preset**: `React (Vite)`
    - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
    - **Environment variables**: `NODE_VERSION` = `22`
