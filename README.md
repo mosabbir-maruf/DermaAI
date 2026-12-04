@@ -96,6 +96,7 @@ Metrics reported on the 1,134-image test set from the research evaluation (separ
 ├── pnpm-lock.yaml
 ├── tsconfig.json
 ├── vite.config.ts
+├── wrangler.jsonc
 ├── public/
 │   ├── favicon.png
 │   ├── og-image.png
@@ -184,51 +185,43 @@ pnpm format
 
 ## Deployment
 
-DermaAI compiles to static assets in `dist/` and requires no backend server or runtime environment secrets, making it ready for **Cloudflare Pages**.
+DermaAI compiles to static assets in `dist/` and includes [wrangler.jsonc](./wrangler.jsonc) for **Cloudflare Workers Static Assets** (`npx wrangler deploy`), while also supporting **Cloudflare Pages**.
 
-### Option 1: Cloudflare Dashboard (Git Integration)
+### Option 1: Cloudflare Workers Builds (Git Integration — Default in Dashboard)
 
 1. Push the repository to GitHub (`https://github.com/mosabbir-maruf/DermaAI`).
-2. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and select your account.
-3. Navigate to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-4. Select the **DermaAI** repository and configure the build settings:
+2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create** → **Import a repository** and select **DermaAI**.
+3. Configure the build and deploy settings:
+   - **Build command**: `pnpm run build`
+   - **Deploy command**: `npx wrangler deploy`
+   - **Environment variables (optional)**: `NODE_VERSION` = `22`
+4. Click **Save and Deploy**. Wrangler reads [wrangler.jsonc](./wrangler.jsonc) (`name: "dermaai"`, `assets.directory: "./dist"`) and deploys automatically on every push to `main`.
+
+To deploy via CLI from your machine:
+
+```bash
+npx wrangler login
+pnpm run build
+npx wrangler deploy
+```
+
+### Option 2: Cloudflare Pages (Dashboard or CLI)
+
+> In the Cloudflare Dashboard under **Workers & Pages → Create**, scroll down and select **Looking to deploy Pages? Get started** (Pages uploads `dist` directly without running `npx wrangler deploy`).
+
+1. **Dashboard (Git integration)**:
    - **Production branch**: `main`
    - **Framework preset**: `Vite`
-   - **Build command**: `pnpm build` (or `npm run build`)
+   - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
-5. Under **Environment variables (advanced)**, set:
-   - `NODE_VERSION` = `22`
-6. Click **Save and Deploy**. Cloudflare Pages will build `dist/` automatically on pushes to `main` and generate preview deployments for pull requests.
-
-> For a manual upload without Git, run `pnpm build` locally and choose **Upload assets** under **Workers & Pages → Create → Pages** to upload the `dist/` directory.
-
-### Option 2: Cloudflare Pages CLI (Wrangler)
-
-1. **Authenticate with Cloudflare:**
+   - **Environment variables**: `NODE_VERSION` = `22`
+2. **CLI (Direct upload from `dist/`)**:
 
    ```bash
    npx wrangler login
-   ```
-
-2. **Build the production bundle:**
-
-   ```bash
-   pnpm build
-   ```
-
-3. **Create the Pages project (first deployment only):**
-
-   ```bash
-   npx wrangler pages project create derma-ai --production-branch main
-   ```
-
-4. **Deploy `dist/` to Cloudflare Pages:**
-
-   ```bash
+   pnpm run build
    npx wrangler pages deploy dist --project-name derma-ai
    ```
-
-   Wrangler outputs the live `*.pages.dev` URL after uploading. Run `pnpm build && npx wrangler pages deploy dist --project-name derma-ai` for subsequent updates.
 
 ---
 
