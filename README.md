@@ -209,7 +209,7 @@ DermaAI compiles to static assets in `dist/` and can be hosted on **Cloudflare P
    - **Framework preset**: `React (Vite)`
    - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
-   - **Environment variables**: `NODE_VERSION` = `22`
+   - **Environment variables (optional)**: `NODE_VERSION` = `22`
 4. Click **Save and Deploy**. Every push to `main` rebuilds `dist/` and publishes automatically.
 
 #### Option B: CLI (Direct Upload)
