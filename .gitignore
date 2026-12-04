@@ -1,0 +1,55 @@
+# Installed npm/pnpm dependencies
+node_modules/
+
+# Production build outputs
+dist/
+# SSR build outputs
+dist-ssr/
+# Legacy build directory
+build/
+
+# Vite cache directory
+.vite/
+# Vite temporary config timestamp files
+vite.config.*.timestamp-*
+# Generic cache directory
+.cache/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Local environment variable files
+.env*
+# Keep committed example environment templates
+!.env.example
+
+# Application and tooling logs directory
+logs/
+# Generic log files
+*.log
+# Package manager debug logs
+*-debug.log*
+# pnpm debug log
+.pnpm-debug.log*
+
+# Local overrides and scratch files
+*.local
+# Temporary tool files
+.tmp-*
+
+# Test coverage reports
+coverage/
+
+# macOS Finder folder metadata
+.DS_Store
+# macOS AppleDouble resource fork files
+._*
+# Windows thumbnail cache
+Thumbs.db
+
+# VS Code workspace settings
+.vscode/*
+# Keep shared VS Code extension recommendations
+!.vscode/extensions.json
+# JetBrains IDE workspace directory
+.idea/

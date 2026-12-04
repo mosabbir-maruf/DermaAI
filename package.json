@@ -1,0 +1,42 @@
+{
+  "name": "derma-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic research prototype for multi-class dermatological image classification using a hybrid CNN-Transformer ensemble (DenseNet201 + CBAM, MobileNetV2 + CBAM, ViT-B/16) with Grad-CAM explainability.",
+  "homepage": "https://github.com/mosabbir-maruf/DermaAI",
+  "bugs": {
+    "url": "https://github.com/mosabbir-maruf/DermaAI/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Mosabbir Maruf",
+    "url": "https://github.com/mosabbir-maruf/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosabbir-maruf/DermaAI.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "format": "oxfmt"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "oxfmt": "^0.76.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.1.7"
+  }
+}
