@@ -4,7 +4,7 @@
 
 # DermaAI
 
-**Hybrid CNN–Transformer Dermatological Image Classification Prototype.**
+**An academic research prototype exploring dermatological image classification through hybrid convolutional and transformer-based architectures.**
 
 [![by Mosabbir Maruf](https://img.shields.io/badge/by-Mosabbir%20Maruf-555555?style=flat)](https://github.com/mosabbir-maruf/)
 [![ui React 19](https://img.shields.io/badge/ui-React%2019-149eca?style=flat&logo=react&logoColor=white)](https://react.dev/)
