@@ -14,7 +14,7 @@
 <br />
 [![dataset MCVSLD](<https://img.shields.io/badge/dataset-MCVSLD%20(9%2C060)-245c4a?style=flat>)](https://data.mendeley.com/)
 [![accuracy 97.97%](https://img.shields.io/badge/test%20accuracy-97.97%25-1a4537?style=flat)](#reported-benchmarks)
-[![hosting Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare%20Pages-f38020?style=flat&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com/)
+[![live demo dermaai-prototype.pages.dev](https://img.shields.io/badge/demo-dermaai--prototype.pages.dev-f38020?style=flat&logo=cloudflarepages&logoColor=white)](https://dermaai-prototype.pages.dev/)
 [![runtime Node.js 22](https://img.shields.io/badge/runtime-Node.js%2022-339933?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![license MIT](https://img.shields.io/badge/license-MIT-245c4a?style=flat)](./LICENSE)
 
@@ -185,43 +185,27 @@ pnpm format
 
 ## Deployment
 
-DermaAI compiles to static assets in `dist/` and includes [wrangler.jsonc](./wrangler.jsonc) for **Cloudflare Workers Static Assets** (`npx wrangler deploy`), while also supporting **Cloudflare Pages**.
+DermaAI compiles to static assets in `dist/` and is live at **[dermaai-prototype.pages.dev](https://dermaai-prototype.pages.dev/)** via **Cloudflare Pages**.
 
-### Option 1: Cloudflare Workers Builds (Git Integration — Default in Dashboard)
+### Dashboard (Git Integration)
 
 1. Push the repository to GitHub (`https://github.com/mosabbir-maruf/DermaAI`).
-2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create** → **Import a repository** and select **DermaAI**.
-3. Configure the build and deploy settings:
-   - **Build command**: `pnpm run build`
-   - **Deploy command**: `npx wrangler deploy`
-   - **Environment variables (optional)**: `NODE_VERSION` = `22`
-4. Click **Save and Deploy**. Wrangler reads [wrangler.jsonc](./wrangler.jsonc) (`name: "dermaai"`, `assets.directory: "./dist"`) and deploys automatically on every push to `main`.
-
-To deploy via CLI from your machine:
-
-```bash
-npx wrangler login
-pnpm run build
-npx wrangler deploy
-```
-
-### Option 2: Cloudflare Pages (Dashboard or CLI)
-
-> In the Cloudflare Dashboard under **Workers & Pages → Create**, scroll down and select **Looking to deploy Pages? Get started** (Pages uploads `dist` directly without running `npx wrangler deploy`).
-
-1. **Dashboard (Git integration)**:
+2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages** → **Create**, select **Looking to deploy Pages? Get started**, and import **DermaAI**.
+3. Configure the build settings:
    - **Production branch**: `main`
    - **Framework preset**: `Vite`
    - **Build command**: `pnpm run build`
    - **Build output directory**: `dist`
    - **Environment variables**: `NODE_VERSION` = `22`
-2. **CLI (Direct upload from `dist/`)**:
+4. Click **Save and Deploy**. Every push to `main` builds `dist/` and deploys automatically to `*.pages.dev`.
 
-   ```bash
-   npx wrangler login
-   pnpm run build
-   npx wrangler pages deploy dist --project-name derma-ai
-   ```
+### CLI (Direct Upload)
+
+```bash
+npx wrangler login
+pnpm run build
+npx wrangler pages deploy dist --project-name dermaai-prototype
+```
 
 ---
 
