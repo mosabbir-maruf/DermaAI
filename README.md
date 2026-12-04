@@ -225,11 +225,6 @@ pnpm run build
 npx wrangler pages deploy dist --project-name <project-name>
 ```
 
-### 3. Post-Deploy Verification
-
-- Open `https://<project-name>.pages.dev/` and verify an uploaded or sample image classifies properly.
-- Confirm `/og-image.png` and `/robots.txt` load directly over HTTPS.
-
 ---
 
 ## Author & License
